@@ -1,0 +1,182 @@
+:root{
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --ink: #18233b;
+    --muted: #5d6a83;
+    --line: #dde3ee;
+    --accent: #2f5bea;
+    --fondo: #F5F0E6;
+    --tarjeta: #FBF8F1;
+    --borde: #E3D9C4;
+    --verde: #6B8F71;
+    --verde-oscuro: #3F5E4A;
+    --texto: #22302A;
+    --acento: #C9805A;
+}
+
+@media(prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+        --bg: #10151f;
+        --surface: #18202e;
+        --ink: #eef2fa;
+        --muted: #9aa6bd;
+        --line: #2a3447;
+        --accent: #7a9bff;
+        color-scheme: dark;
+    }
+}
+
+html{
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    line-height: 1.5;
+}
+
+header{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px 16px;
+}
+
+h1{
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+    color: var(--texto);
+    max-width: 46ch;
+}
+
+/*Filtros*/
+.filters{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.filters button{
+    font: inherit;
+    border: 1px solid var(--borde);
+    background: var(--tarjeta);
+    color: var(--texto);
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.filters button[aria-pressed="true"]{
+    background: var(--acento);
+    border-color: var(--borde);
+    color: #fff;
+}
+
+button:focus-visible,
+a:focus-visible{
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+}
+
+/*Grilla de Productos*/
+main{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 8px 20px 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px,1fr));
+    gap: 20px;
+}
+
+.item{
+    background: var(--verde-oscuro);
+    border: 1px solid var(--verde);
+    border-radius: 14px;
+    overflow: hidden;
+    color: #fff;
+}
+
+.pic{
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    display: block;
+}
+
+.info{
+    padding: 14px 16px 16px;
+}
+
+.info h2{
+    font-size: 1.05rem;
+    margin: 0 0 2px;
+    font-weight: 600;
+}
+
+.info .sizes{
+    margin: 0;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.price{
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+/*Boton de Contacto*/
+footer{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+footer a{
+    display: inline-block;
+    background: var(--acento);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.direccion{
+    margin: 0 0 16px;
+    color: var(--texto);
+}
+
+@media(max-width: 600px){
+    header{padding: 24px, 16px, 8px; }
+    .filters{padding: 8px 16px; }
+
+    main{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 8px 16px 32px;
+    }
+
+    .info{padding: 10px 12px 12px;}
+    .info h2{font-size: 0.95rem;}
+}
